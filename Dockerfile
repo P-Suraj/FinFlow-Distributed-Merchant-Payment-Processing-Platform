@@ -1,5 +1,5 @@
 # Stage 1: Build the JAR file
-FROM gradle:8-jdk21-alpine AS build
+FROM gradle:9-jdk21-alpine AS build
 WORKDIR /app
 COPY --chown=gradle:gradle . .
 RUN ./gradlew bootJar --no-daemon -x test
