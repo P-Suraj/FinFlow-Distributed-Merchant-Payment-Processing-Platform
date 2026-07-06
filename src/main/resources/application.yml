@@ -58,4 +58,21 @@ management:
       show-details: always
       probes:
         enabled: true
+    info:
+      enabled: true
 
+# Application info exposed via /actuator/info
+info:
+  app:
+    name: FinFlow
+    description: Distributed Merchant Payment Processing Platform
+    version: 1.2.0
+  contact:
+    maintainer: Suraj Pandavula
+    repository: https://github.com/P-Suraj/FinFlow-Distributed-Merchant-Payment-Processing-Platform
+  features:
+    - Sliding-window Redis rate limiting with Retry-After headers
+    - HMAC-SHA256 signed webhooks
+    - Idempotent payment processing
+    - Double-entry ledger with Flyway migrations
+    - Prometheus + Grafana observability stack

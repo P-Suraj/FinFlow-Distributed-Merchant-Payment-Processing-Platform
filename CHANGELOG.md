@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.2.0] - 2026-07-06
+### Added
+*   **`RateLimitExceededException`**: Introduced a dedicated exception class for the Redis sliding-window rate limiter, carrying a `retryAfterSeconds` field for downstream use.
+*   **`429 Too Many Requests` Error Handler**: Added `handleRateLimitExceeded` to `GlobalExceptionHandler`, returning RFC 7807 `ProblemDetail` with a `Retry-After` HTTP header. Previously rate-limit violations fell through to the generic `500 Internal Server Error` handler.
+*   **Actuator `/info` Endpoint**: Populated the `/actuator/info` response with application metadata (name, version, description, maintainer, features) so ops tooling can identify the running service without inspecting source code.
+
+---
+
 ## [1.1.0] - 2026-07-03
 ### Added
 *   **Vite React Merchant Console**: Developed a premium React 19 visual dashboard interface.
